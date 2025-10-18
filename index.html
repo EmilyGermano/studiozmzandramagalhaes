@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Zandra Magalhães</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Variáveis de cores */
+    :root {
+      --rosa-bebe: #f8d7da;
+      --dourado-champanhe: #d4af37;
+      --off-white: #f9f6f2;
+      --texto-escuro: #5a4a42;
+      --sombra-suave: rgba(90, 74, 66, 0.1);
+    }
+
+    /* Estilos gerais */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--texto-escuro);
+      background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-color: var(--off-white);
+      position: relative;
+      transition: background-image 0.5s ease;
+    }
+
+    /* Camada de sobreposição sutil */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(249, 246, 242, 0.85);
+      z-index: -1;
+    }
+
+    /* Plano de fundo com logo */
+    body.logo-fundo::before {
+      background: rgba(249, 246, 242, 0.92);
+    }
+
+    body.logo-fundo::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="80" fill="rgba(212, 175, 55, 0.1)" transform="rotate(-45 200 200)">Studio Zandra Magalhães</text></svg>');
+      background-repeat: repeat;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Container principal */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Seletor de plano de fundo */
+    .seletor-fundo {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 15px;
+      border-radius: 50px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .seletor-fundo span {
+      font-size: 0.9rem;
+      color: var(--dourado-champanhe);
+      font-weight: 600;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--dourado-champanhe);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      margin: 2rem auto;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px var(--sombra-suave);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      max-width: 90%;
+    }
+
+    .logo-header img {
+      max-width: 180px;
+      height: auto;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
+    }
+
+    header h1 {
+      color: var(--dourado-champanhe);
+      font-size: 2.5rem;
+      margin: 0.5rem 0;
+      font-weight: 300;
+      letter-spacing: 2px;
+    }
+
+    header h2 {
+      color: var(--texto-escuro);
+      font-size: 1.8rem;
+      margin: 0.5rem 0;
+      font-weight: 400;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: var(--texto-escuro);
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    /* Seções */
+    section {
+      padding: 3rem 1rem;
+      background: rgba(255, 255, 255, 0.85);
+      margin: 2rem auto;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px var(--sombra-suave);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      max-width: 90%;
+    }
+
+    section h2 {
+      text-align: center;
+      color: var(--dourado-champanhe);
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    section h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: var(--rosa-bebe);
+      border-radius: 3px;
+    }
+
+    /* Sobre */
+    .sobre {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .sobre-texto {
+      flex: 1;
+      min-width: 300px;
+      padding: 1rem;
+    }
+
+    .sobre-imagem {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .sobre-imagem img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .sobre-imagem img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Agendamento */
+    .agendamento {
+      text-align: center;
+    }
+
+    .botoes-agendamento {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-whatsapp, .btn-instagram {
+      display: inline-flex;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+    }
+
+    .btn-instagram {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: white;
+    }
+
+    .btn-whatsapp:hover, .btn-instagram:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-whatsapp i, .btn-instagram i {
+      margin-right: 10px;
+      font-size: 1.3rem;
+    }
+
+    /* Serviços */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px var(--sombra-suave);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px var(--sombra-suave);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      color: var(--dourado-champanhe);
+      margin-bottom: 0.5rem;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      color: var(--texto-escuro);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .btn-detalhes, .btn-carrinho {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .btn-detalhes {
+      background: var(--rosa-bebe);
+      color: var(--texto-escuro);
+    }
+
+    .btn-detalhes:hover {
+      background: #f0c8cc;
+    }
+
+    .btn-carrinho {
+      background: var(--dourado-champanhe);
+      color: white;
+    }
+
+    .btn-carrinho:hover {
+      background: #c19b2a;
+    }
+
+    .detalhe-card {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      background: var(--off-white);
+      border-radius: 5px;
+      margin-top: 0.5rem;
+    }
+
+    .detalhe-card.ativo {
+      max-height: 200px;
+      padding: 1rem;
+    }
+
+    /* Carrinho */
+    .carrinho {
+      display: none;
+    }
+
+    #itens-carrinho p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    #itens-carrinho button {
+      background: var(--rosa-bebe);
+      border: none;
+      padding: 0.3rem 0.6rem;
+      border-radius: 3px;
+      cursor: pointer;
+      color: var(--texto-escuro);
+    }
+
+    .carrinho h3 {
+      text-align: right;
+      margin: 1rem 0;
+      color: var(--dourado-champanhe);
+      font-size: 1.5rem;
+    }
+
+    .carrinho h4 {
+      margin-top: 1.5rem;
+      color: var(--texto-escuro);
+    }
+
+    .carrinho input, .carrinho select {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      background: white;
+    }
+
+    #finalizar {
+      width: 100%;
+      padding: 1rem;
+      background: var(--dourado-champanhe);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      transition: background 0.3s ease;
+      font-weight: 600;
+    }
+
+    #finalizar:hover {
+      background: #c19b2a;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      margin: 2rem auto;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px var(--sombra-suave);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      max-width: 90%;
+      color: var(--texto-escuro);
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .sobre {
+        flex-direction: column;
+      }
+      
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      
+      .botoes-agendamento {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      header h1 {
+        font-size: 2rem;
+      }
+      
+      header h2 {
+        font-size: 1.5rem;
+      }
+      
+      .seletor-fundo {
+        top: 10px;
+        right: 10px;
+        padding: 8px 12px;
+      }
+      
+      .seletor-fundo span {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Seletor de plano de fundo -->
+  <div class="seletor-fundo">
+    <span>Fundo com Logo</span>
+    <label class="switch">
+      <input type="checkbox" id="toggle-fundo">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="logo-header">
+        <img src="Imagem/logo.png" alt="Logo Zandra Magalhães">
+      </div>
+      <h1>Studio de Massoterapia</h1>
+      <h2>Zandra Magalhães</h2>
+      <p>Cuidando do seu corpo com amor, técnica e leveza.</p>
+    </header>
+
+    <section class="sobre">
+      <div class="sobre-texto">
+        <h2>Sobre Mim</h2>
+        <p>Desde 2000 trabalhando na área da saúde como técnica em enfermagem e 2020 me aprimorei e me apaixonei por a massoterapia. Atuo com dedicação e amor na Massoterapia Clínica, sou formada, com diversos cursos de especialização, e ofereço atendimento personalizado, garantindo que cada cliente sinta carinho, atenção e alegria em cada sessão. Mãe de quatro filhos, sou corajosa, forte e fiel a Deus, transmitindo minha essência em cada toque.</p>
+      </div>
+      <div class="sobre-imagem">
+        <img src="Imagem/PERFIL (2).jpeg" alt="Zandra Magalhães">
+      </div>
+    </section>
+
+    <section class="agendamento">
+      <h2>Agende sua Sessão</h2>
+      <div class="botoes-agendamento">
+        <a href="https://wa.me/5591998103880" target="_blank" class="btn-whatsapp">
+          <i class="fab fa-whatsapp"></i> Agendar via WhatsApp
+        </a>
+        <a href="https://instagram.com/zandra.magalhaes" target="_blank" class="btn-instagram">
+          <i class="fab fa-instagram"></i> Visite meu Instagram
+        </a>
+      </div>
+    </section>
+
+    <section class="servicos">
+      <h2>Nossos Serviços</h2>
+      <div class="cards">
+        <div class="card">
+          <img src="Imagem/redutora.jpg" alt="Massagem Redutora">
+          <div class="card-content">
+            <h3>Massagem Redutora</h3>
+            <p>A partir de R$ 100,00</p>
+            <button class="btn-detalhes" onclick="toggleDetalhe(this)">Mais detalhes</button>
+            <div class="detalhe-card">
+              <p>Movimentos firmes que auxiliam na quebra de gordura localizada, modelando o corpo e melhorando a autoestima.</p>
+            </div>
+            <button class="btn-carrinho" onclick="adicionarCarrinho('Massagem Redutora', 100)">Adicionar ao Carrinho</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="Imagem/relaxante2.jpeg" alt="Massagem Relaxante">
+          <div class="card-content">
+            <h3>Massagem Relaxante</h3>
+            <p>A partir de R$ 80,00</p>
+            <button class="btn-detalhes" onclick="toggleDetalhe(this)">Mais detalhes</button>
+            <div class="detalhe-card">
+              <p>Alivia o estresse, relaxa os músculos e promove bem-estar físico e mental.</p>
+            </div>
+            <button class="btn-carrinho" onclick="adicionarCarrinho('Massagem Relaxante', 80)">Adicionar ao Carrinho</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="Imagem/ventosas2.jpeg" alt="Massagem com Ventosas">
+          <div class="card-content">
+            <h3>Massagem com Ventosas</h3>
+            <p>A partir de R$ 80,00</p>
+            <button class="btn-detalhes" onclick="toggleDetalhe(this)">Mais detalhes</button>
+            <div class="detalhe-card">
+              <p>Melhora a circulação, alivia dores musculares e auxilia na desintoxicação.</p>
+            </div>
+            <button class="btn-carrinho" onclick="adicionarCarrinho('Massagem com Ventosas', 80)">Adicionar ao Carrinho</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="Imagem/limpeza de pele.jpg" alt="Limpeza de Pele">
+          <div class="card-content">
+            <h3>Limpeza de Pele</h3>
+            <p>A partir de R$ 50,00</p>
+            <button class="btn-detalhes" onclick="toggleDetalhe(this)">Mais detalhes</button>
+            <div class="detalhe-card">
+              <p>Remove impurezas e células mortas, proporcionando pele saudável, renovada e macia.</p>
+            </div>
+            <button class="btn-carrinho" onclick="adicionarCarrinho('Limpeza de Pele', 50)">Adicionar ao Carrinho</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="Imagem/bambuterapia.jpg" alt="Bambuterapia">
+          <div class="card-content">
+            <h3>Bambuterapia</h3>
+            <p>A partir de R$ 80,00</p>
+            <button class="btn-detalhes" onclick="toggleDetalhe(this)">Mais detalhes</button>
+            <div class="detalhe-card">
+              <p>Massagem com bambu que relaxa, ativa a circulação e ajuda na modelagem corporal.</p>
+            </div>
+            <button class="btn-carrinho" onclick="adicionarCarrinho('Bambuterapia', 80)">Adicionar ao Carrinho</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="Imagem/podal.jpg" alt="Reflexologia Podal">
+          <div class="card-content">
+            <h3>Reflexologia Podal</h3>
+            <p>A partir de R$ 50,00</p>
+            <button class="btn-detalhes" onclick="toggleDetalhe(this)">Mais detalhes</button>
+            <div class="detalhe-card">
+              <p>Massagem nos pés que estimula pontos reflexos, promovendo equilíbrio e bem-estar corporal.</p>
+            </div>
+            <button class="btn-carrinho" onclick="adicionarCarrinho('Reflexologia Podal', 50)">Adicionar ao Carrinho</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="Imagem/lipoengessada.jpg" alt="Lipo engessada">
+          <div class="card-content">
+            <h3>Lipo engessada</h3>
+            <p>A partir de R$ 100,00</p>
+            <button class="btn-detalhes" onclick="toggleDetalhe(this)">Mais detalhes</button>
+            <div class="detalhe-card">
+              <p>Tratamento estético com bandagens e ativos que ajudam na eliminação de medidas e remodelagem corporal.</p>
+            </div>
+            <button class="btn-carrinho" onclick="adicionarCarrinho('Lipoenxertada', 100)">Adicionar ao Carrinho</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carrinho -->
+    <section class="carrinho" id="carrinho">
+      <h2>Seu Carrinho</h2>
+      <div id="itens-carrinho"></div>
+      <h3>Total: R$ <span id="total">0</span></h3>
+
+      <h4>Forma de Pagamento:</h4>
+      <select id="pagamento">
+        <option value="pix">Pix</option>
+        <option value="debito">Débito</option>
+        <option value="credito">Crédito (até 3x)</option>
+        <option value="dinheiro">Dinheiro</option>
+      </select>
+
+      <h4>Ficha de Anamnese</h4>
+      <input type="text" id="nome" placeholder="Nome">
+      <input type="text" id="whatsapp" placeholder="WhatsApp">
+      <input type="text" id="peso" placeholder="Peso">
+      <input type="text" id="altura" placeholder="Altura">
+      <input type="text" id="idade" placeholder="Idade">
+      <select id="motivo">
+        <option value="">Motivo da Massagem</option>
+        <option value="Redução de medidas">Redução de medidas</option>
+        <option value="Pós-operatório">Pós-operatório</option>
+        <option value="Alívio de estresse">Alívio de estresse</option>
+        <option value="Alívio de dores">Alívio de dores</option>
+      </select>
+      <input type="text" id="alergia" placeholder="Tem alergia?">
+      <input type="text" id="cirurgia" placeholder="Fez cirurgia recente?">
+
+      <button id="finalizar">Finalizar Compra</button>
+    </section>
+
+    <footer>
+      <p>© Studio De Massoterapia Zandra Magalhaes  - Todos os direitos reservados</p>
+    </footer>
+  </div>
+
+  <script>
+    // Seletor de plano de fundo
+    document.addEventListener('DOMContentLoaded', function() {
+      const toggleFundo = document.getElementById('toggle-fundo');
+      
+      // Verifica se há uma preferência salva
+      const fundoPreferido = localStorage.getItem('fundoPreferido');
+      if (fundoPreferido === 'logo') {
+        document.body.classList.add('logo-fundo');
+        toggleFundo.checked = true;
+      }
+      
+      toggleFundo.addEventListener('change', function() {
+        if (this.checked) {
+          document.body.classList.add('logo-fundo');
+          localStorage.setItem('fundoPreferido', 'logo');
+        } else {
+          document.body.classList.remove('logo-fundo');
+          localStorage.setItem('fundoPreferido', 'padrao');
+        }
+      });
+    });
+
+    // Código existente para o carrinho
+    let carrinho = [];
+    
+    function toggleDetalhe(btn){
+      const detalhe = btn.nextElementSibling;
+      detalhe.classList.toggle('ativo');
+    }
+
+    function adicionarCarrinho(nome, valor){
+      carrinho.push({nome, valor});
+      atualizarCarrinho();
+      
+      // Feedback visual
+      const btn = event.target;
+      btn.textContent = "Adicionado!";
+      btn.style.background = "#28a745";
+      
+      setTimeout(() => {
+        btn.textContent = "Adicionar ao Carrinho";
+        btn.style.background = "";
+      }, 1500);
+    }
+
+    function atualizarCarrinho(){
+      const itens = document.getElementById('itens-carrinho');
+      const total = document.getElementById('total');
+      itens.innerHTML = '';
+      let soma = 0;
+      
+      carrinho.forEach((item, i) => {
+        soma += item.valor;
+        itens.innerHTML += `
+          <p>
+            ${item.nome} - R$ ${item.valor} 
+            <button onclick="removerItem(${i})">Remover</button>
+          </p>
+        `;
+      });
+      
+      total.innerText = soma;
+      document.getElementById('carrinho').style.display = carrinho.length > 0 ? 'block' : 'none';
+    }
+
+    function removerItem(index){
+      carrinho.splice(index,1);
+      atualizarCarrinho();
+    }
+
+    document.getElementById('finalizar').onclick = function(){
+      const nome = document.getElementById('nome').value;
+      const whatsapp = document.getElementById('whatsapp').value;
+      const peso = document.getElementById('peso').value;
+      const altura = document.getElementById('altura').value;
+      const idade = document.getElementById('idade').value;
+      const motivo = document.getElementById('motivo').value;
+      const alergia = document.getElementById('alergia').value;
+      const cirurgia = document.getElementById('cirurgia').value;
+      const pagamento = document.getElementById('pagamento').value;
+
+      if(!nome || !whatsapp) {
+        alert("Por favor, preencha pelo menos seu nome e WhatsApp.");
+        return;
+      }
+
+      let mensagem = `Olá, Zandra! Quero agendar os seguintes serviços:%0A%0A`;
+      carrinho.forEach(item => {
+        mensagem += `- ${item.nome}: R$ ${item.valor}%0A`;
+      });
+      
+      mensagem += `%0ATotal: R$ ${document.getElementById('total').innerText}%0A`;
+      mensagem += `Forma de pagamento: ${pagamento}%0A%0A`;
+      mensagem += `Ficha de Anamnese:%0A`;
+      mensagem += `Nome: ${nome}%0A`;
+      mensagem += `WhatsApp: ${whatsapp}%0A`;
+      mensagem += `Peso: ${peso}%0A`;
+      mensagem += `Altura: ${altura}%0A`;
+      mensagem += `Idade: ${idade}%0A`;
+      mensagem += `Motivo: ${motivo}%0A`;
+      mensagem += `Alergia: ${alergia}%0A`;
+      mensagem += `Cirurgia recente: ${cirurgia}`;
+
+      window.open(`https://wa.me/5591998103880?text=${mensagem}`);
+    };
+  </script>
+</body>
+</html>
